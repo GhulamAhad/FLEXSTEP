@@ -1,0 +1,11 @@
+import {Navigate,Route,Routes} from 'react-router-dom';import Layout from './layouts/Layout';import {useAuth} from './context/AuthContext';
+import Home from './pages/Home';import Shop from './pages/Shop';import ProductDetail from './pages/ProductDetail';import Cart from './pages/Cart';import Checkout from './pages/Checkout';import Auth from './pages/Auth';import Account from './pages/Account';import Wishlist from './pages/Wishlist';
+import AdminLayout from './admin/AdminLayout';import Dashboard from './admin/Dashboard';import AProducts from './admin/Products';import AOrders from './admin/Orders';import ACatalog from './admin/Catalog';import AMarketing from './admin/Marketing';import ACustomers from './admin/Customers';
+import Forgot from './pages/Forgot';import Reset from './pages/Reset';import AccountSettings from './pages/AccountSettings';import AReviews from './admin/Reviews';
+function Private({children}){const {user,ready}=useAuth();if(!ready)return null;return user?children:<Navigate to="/login" replace/>}
+export default function App(){return <Routes><Route path="/admin" element={<AdminLayout/>}><Route index element={<Dashboard/>}/><Route path="products" element={<AProducts/>}/><Route path="orders" element={<AOrders/>}/><Route path="catalog" element={<ACatalog/>}/><Route path="marketing" element={<AMarketing/>}/><Route path="reviews" element={<AReviews/>}/><Route path="customers" element={<ACustomers/>}/></Route><Route element={<Layout/>}>
+  <Route path="/" element={<Home/>}/><Route path="/shop" element={<Shop/>}/><Route path="/product/:slug" element={<ProductDetail/>}/>
+  <Route path="/login" element={<Auth mode="login"/>}/><Route path="/forgot-password" element={<Forgot/>}/><Route path="/reset-password" element={<Reset/>}/><Route path="/register" element={<Auth mode="register"/>}/>
+  <Route path="/cart" element={<Private><Cart/></Private>}/><Route path="/checkout" element={<Private><Checkout/></Private>}/>
+  <Route path="/account" element={<Private><Account/></Private>}/><Route path="/account/settings" element={<Private><AccountSettings/></Private>}/><Route path="/wishlist" element={<Private><Wishlist/></Private>}/>
+  <Route path="*" element={<p className="p-16 text-center text-xl">Page not found.</p>}/></Route></Routes>}
